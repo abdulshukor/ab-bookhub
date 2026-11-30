@@ -3,3 +3,4 @@ id,created_at,updated_at,title,author,genre,isbn,price,quantity,description
 1c110e0c-3308-495a-a415-49dde202a957,2026-11-15T21:00:31.111758Z,2026-11-18T16:26:54.840454Z,The Psychology of Money,Morgan Housel,Finance,2,21.99,25,
 5d7c211c-a7f9-47cd-a9fa-70c5fa34aa43,2026-11-18T16:15:46.750086Z,2026-11-18T16:26:04.460176Z,Atomic Habits,James Clear,Self-Help,1,24.99,50,Habits
 02fceac5-cb7c-40c8-bdac-4c08976fca07,2026-11-18T21:35:46.154110Z,2026-11-18T21:35:46.154110Z,The Alchemist,Paulo Coelho,Fiction,4,11.99,4,
+6816e8c7-c114-43e4-b6ce-dd7071311301,2026-11-30T19:54:20.075530Z,2026-11-30T19:55:04.545781Z,Book_test,Abdul,Non-fiction,7,50.99,6,

@@ -1,4 +1,10 @@
 #!/bin/bash
 
-/usr/local/bin/mise trust /workspaces/"$DEVPOD_WORKSPACE_ID"/mise.toml && /usr/local/bin/mise install
+# /usr/local/bin/mise trust /workspaces/"$DEVPOD_WORKSPACE_ID"/mise.toml && /usr/local/bin/mise install
 
+workspace="/workspaces/${DEVPOD_WORKSPACE_ID}"
+
+/usr/local/bin/mise trust "${workspace}/mise.toml"
+/usr/local/bin/mise trust "${workspace}/src/backend"
+/usr/local/bin/mise trust "${workspace}/src/frontend"
+/usr/local/bin/mise install
