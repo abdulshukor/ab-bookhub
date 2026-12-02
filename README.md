@@ -39,6 +39,8 @@ flowchart LR
 - Docker
 - Trivy
 
+Note: If you're using Windows or macOS, install either Docker Desktop or Rancher Desktop to build and run Docker containers locally. If you're using Linux, you can install Docker Engine directly.
+
 ## Backend image optimization
 
 The backend Dockerfiles are in [`src/backend/`](src/backend/). The goal is to demonstrate how Docker image size can be gradually reduced through a series of optimization techniques.
