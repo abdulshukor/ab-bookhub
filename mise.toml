@@ -2,7 +2,7 @@
 pipx = "latest"
 pre-commit = "latest"
 python = "3.13"
-ruff = "latest"
+ruff = "0.17.6"
 trivy = "0.77.0"
 uv = "latest"
 
