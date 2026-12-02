@@ -1,10 +1,10 @@
 """Isolated CRUD smoke/regression tests for the backend."""
 
 import pytest
-from backend.main import app
 from fastapi.testclient import TestClient
 
 from backend import storage
+from backend.main import app
 
 
 @pytest.fixture
