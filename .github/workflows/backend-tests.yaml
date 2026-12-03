@@ -1,4 +1,4 @@
-name: Backend Tests
+name: Backend CI
 
 on:
   pull_request:
@@ -10,17 +10,18 @@ permissions:
   pull-requests: read
 
 jobs:
-  check_paths:
-    name: Check Backend Changes
+  detect_changes:
+    name: Detect Backend Changes
     runs-on: ubuntu-latest
+
     outputs:
-      should_run: ${{ steps.filter.outputs.backend }}
+      backend_changed: ${{ steps.filter.outputs.backend }}
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Check changed files
+      - name: Filter changed files
         uses: dorny/paths-filter@v4
         id: filter
         with:
@@ -29,10 +30,10 @@ jobs:
               - 'src/backend/**'
               - '.github/workflows/backend-tests.yaml'
 
-  test:
-    name: Backend Tests
-    needs: check_paths
-    if: needs.check_paths.outputs.should_run == 'true'
+  quality_checks:
+    name: Backend Tests and Quality Checks
+    needs: detect_changes
+    if: needs.detect_changes.outputs.backend_changed == 'true'
     runs-on: ubuntu-latest
 
     defaults:
@@ -49,17 +50,17 @@ jobs:
           enable-cache: true
           cache-dependency-glob: src/backend/uv.lock
 
-      - name: Install Python
+      - name: Install Python 3.13
         run: uv python install 3.13
 
-      - name: Install dependencies
+      - name: Install project dependencies
         run: uv sync --locked --dev
 
-      - name: Lint with Ruff
+      - name: Run Ruff lint checks
         run: uv run --no-sync ruff check --output-format=github src tests
 
-      - name: Check formatting
+      - name: Run Ruff format checks
         run: uv run --no-sync ruff format --check src tests
 
-      - name: Run tests
+      - name: Run tests with pytest
         run: uv run --no-sync pytest -q
