@@ -7,7 +7,7 @@ on:
 
 permissions:
   contents: read
-  pull-requests: read
+  pull-requests: write
 
 jobs:
   detect_changes:
@@ -62,5 +62,47 @@ jobs:
       - name: Run Ruff format checks
         run: uv run --no-sync ruff format --check src tests
 
-      - name: Run tests with pytest
-        run: uv run --no-sync pytest -q
+      # - name: Run tests with pytest
+      #   run: uv run --no-sync pytest -q
+      - name: Run tests with coverage
+        run: |
+          uv run pytest tests/ -v --cov=src/backend --cov-report=xml --cov-fail-under=80
+
+      - name: Archive backend coverage results
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: backend-test-coverage
+          path: src/backend/coverage.xml
+          retention-days: 7
+
+      - name: Generate test coverage summary
+        uses: irongut/CodeCoverageSummary@v1.3.0
+        with:
+          filename: src/backend/coverage.xml
+          badge: true
+          format: markdown
+          output: both
+          # thresholds: "60 80"
+
+      - name: Publish coverage summary to pull request
+        if: github.event_name == 'pull_request'
+        uses: marocchino/sticky-pull-request-comment@v3.0.5
+        with:
+          header: backend-coverage
+          recreate: true
+          path: code-coverage-results.md
+
+      - name: Build backend Docker image
+        run: docker build -f Dockerfile.multistage-alpine-nonroot-nodev -t backend-app:${{ github.sha }} .
+
+      - name: Scan backend image with Trivy
+        uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          image-ref: backend-app:${{ github.sha }}
+          format: table
+          exit-code: "0"
+          # exit-code: "1"
+          ignore-unfixed: true
+          vuln-type: os,library
+          severity: HIGH,CRITICAL

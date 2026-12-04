@@ -1,0 +1,19 @@
+{
+  "$schema": "https://raw.githubusercontent.com/googleapis/release-please/v17.6.0/schemas/config.json",
+  "packages": {
+    "src/backend": {
+      "release-type": "python",
+      "package-name": "ab-bookhub-backend",
+      "component": "backend",
+      "include-component-in-tag": true,
+      "changelog-path": "CHANGELOG.md",
+      "extra-files": [
+        {
+          "type": "toml",
+          "path": "uv.lock",
+          "jsonpath": "$.package[?(@.name.value=='ab-bookhub-backend')].version"
+        }
+      ]
+    }
+  }
+}
