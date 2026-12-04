@@ -62,5 +62,8 @@ jobs:
       - name: Run Ruff format checks
         run: uv run --no-sync ruff format --check src tests
 
-      - name: Run tests with pytest
-        run: uv run --no-sync pytest -q
+      # - name: Run tests with pytest
+      #   run: uv run --no-sync pytest -q
+      - name: Run tests with coverage
+        run: |
+          uv run pytest tests/ -v --cov=src/backend --cov-report=xml --cov-fail-under=80
