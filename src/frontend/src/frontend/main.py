@@ -33,6 +33,8 @@ app.config.update(
     DEBUG=os.getenv("FLASK_DEBUG", "false").lower() == "true",
 )
 
+# Testing
+
 
 class StoreAPIError(Exception):
     """A readable error returned while talking to the bookstore backend."""
