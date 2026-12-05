@@ -48,7 +48,7 @@ jobs:
         uses: docker/build-push-action@v7.4.0
         with:
           context: ./src/backend
-          file: ./src/backend/Dockerfile.prod
+          file: ./src/backend/Dockerfile.multistage-alpine-nonroot-nodev
           push: true
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
