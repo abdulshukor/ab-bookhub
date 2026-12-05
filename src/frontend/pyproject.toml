@@ -18,8 +18,4 @@ build-backend = "uv_build"
 module-name = "frontend"
 
 [dependency-groups]
-dev = [
-    "pytest>=9.2.0",
-    "pytest-cov>=7.1.0",
-    "ruff>=0.17.6",
-]
+dev = ["pytest>=9.2.0", "pytest-cov>=7.1.0", "ruff>=0.17.6"]
