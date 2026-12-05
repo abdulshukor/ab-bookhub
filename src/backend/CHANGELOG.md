@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.0](https://github.com/abdulshukor/ab-bookhub/compare/backend-v0.2.0...backend-v0.3.0) (2026-12-05)
+
+
+### Features
+
+* **backend-and-frontend:** backend and frontend packages ([#24](https://github.com/abdulshukor/ab-bookhub/issues/24)) ([908ab8c](https://github.com/abdulshukor/ab-bookhub/commit/908ab8c211e912fb0fdc9892460c55342d64a739))
+
 ## [0.2.0](https://github.com/abdulshukor/ab-bookhub/compare/backend-v0.1.0...backend-v0.2.0) (2026-12-05)
 
 

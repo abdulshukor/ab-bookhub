@@ -1,6 +1,6 @@
 [project]
 name = "ab-bookhub-frontend"
-version = "0.2.0"
+version = "0.3.0"
 description = "frontend book store app"
 readme = "README.md"
 authors = [{ name = "Abdul Shukor", email = "abdul@gmail.com" }]
