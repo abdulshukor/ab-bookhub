@@ -1,4 +1,4 @@
-name: Publish Backend Docker Image
+name: Publish Docker Images
 
 on:
   push:
@@ -11,16 +11,19 @@ permissions:
 
 env:
   REGISTRY: ghcr.io
-  IMAGE_NAME: ${{ github.repository_owner }}/ab-bookhub-backend
 
 jobs:
   publish_backend:
     name: Build and Publish Backend Image
+    if: startsWith(github.ref, 'refs/tags/backend-v')
     runs-on: ubuntu-latest
 
     permissions:
       contents: read
       packages: write
+
+    env:
+      IMAGE_NAME: ${{ github.repository_owner }}/ab-bookhub-backend
 
     steps:
       - name: Checkout repository
@@ -36,7 +39,7 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Extract Docker image metadata
+      - name: Extract backend image metadata
         id: meta
         uses: docker/metadata-action@v6.2.0
         with:
@@ -53,15 +56,20 @@ jobs:
           push: true
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
-          cache-from: type=gha
-          cache-to: type=gha,mode=max
+          cache-from: type=gha,scope=backend
+          cache-to: type=gha,scope=backend,mode=max
+
   publish_frontend:
-    name: Build and Publish frontend Image
+    name: Build and Publish Frontend Image
+    if: startsWith(github.ref, 'refs/tags/frontend-v')
     runs-on: ubuntu-latest
 
     permissions:
       contents: read
       packages: write
+
+    env:
+      IMAGE_NAME: ${{ github.repository_owner }}/ab-bookhub-frontend
 
     steps:
       - name: Checkout repository
@@ -77,7 +85,7 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Extract Docker image metadata
+      - name: Extract frontend image metadata
         id: meta
         uses: docker/metadata-action@v6.2.0
         with:
@@ -94,5 +102,5 @@ jobs:
           push: true
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
-          cache-from: type=gha
-          cache-to: type=gha,mode=max
+          cache-from: type=gha,scope=frontend
+          cache-to: type=gha,scope=frontend,mode=max
