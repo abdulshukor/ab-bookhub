@@ -7,12 +7,14 @@ on:
 
 permissions:
   contents: read
-  pull-requests: write
 
 jobs:
   detect_changes:
     name: Detect Frontend Changes
     runs-on: ubuntu-latest
+
+    permissions:
+      pull-requests: write
 
     outputs:
       frontend_changed: ${{ steps.filter.outputs.frontend }}
@@ -66,7 +68,7 @@ jobs:
       #   run: uv run --no-sync pytest -q
       - name: Run tests with coverage
         run: |
-          uv run pytest tests/ -v --cov=src/frontend --cov-report=xml --cov-fail-under=75
+          uv run --no-sync pytest tests/ -v --cov=src/frontend --cov-report=xml --cov-fail-under=75
 
       - name: Archive frontend coverage results
         if: ${{ !cancelled() }}
