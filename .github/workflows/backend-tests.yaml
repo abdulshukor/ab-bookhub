@@ -7,7 +7,6 @@ on:
 
 permissions:
   contents: read
-  pull-requests: write
 
 jobs:
   detect_changes:
@@ -35,6 +34,8 @@ jobs:
     needs: detect_changes
     if: needs.detect_changes.outputs.backend_changed == 'true'
     runs-on: ubuntu-latest
+    permissions:
+      pull-requests: write
 
     defaults:
       run:
@@ -66,7 +67,7 @@ jobs:
       #   run: uv run --no-sync pytest -q
       - name: Run tests with coverage
         run: |
-          uv run pytest tests/ -v --cov=src/backend --cov-report=xml --cov-fail-under=80
+          uv run --no-sync pytest tests/ -v --cov=src/backend --cov-report=xml --cov-fail-under=80
 
       - name: Archive backend coverage results
         if: ${{ !cancelled() }}
