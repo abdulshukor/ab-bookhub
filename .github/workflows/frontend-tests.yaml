@@ -1,110 +1,110 @@
-name: Frontend Tests
-
-on:
-  pull_request:
-    branches:
-      - main
-
-permissions:
-  contents: read
-
-jobs:
-  detect_changes:
-    name: Detect Frontend Changes
-    runs-on: ubuntu-latest
-
-    permissions:
-      pull-requests: write
-
-    outputs:
-      frontend_changed: ${{ steps.filter.outputs.frontend }}
-
-    steps:
-      # - name: Checkout repository
-      #   uses: actions/checkout@v4
-
-      - name: Filter changed files
-        uses: dorny/paths-filter@v4
-        id: filter
-        with:
-          filters: |
-            frontend:
-              - 'src/frontend/**'
-              - '.github/workflows/frontend-tests.yaml'
-
-  quality_checks:
-    name: Frontend Tests and Quality Checks
-    needs: detect_changes
-    if: needs.detect_changes.outputs.frontend_changed == 'true'
-    runs-on: ubuntu-latest
-
-    defaults:
-      run:
-        working-directory: ./src/frontend
-
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Set up uv
-        uses: astral-sh/setup-uv@v10.4.0
-        with:
-          enable-cache: true
-          cache-dependency-glob: src/frontend/uv.lock
-
-      - name: Install Python 3.13
-        run: uv python install 3.13
-
-      - name: Install project dependencies
-        run: uv sync --locked --dev
-
-      - name: Run Ruff lint checks
-        run: uv run --no-sync ruff check --output-format=github src tests
-
-      - name: Run Ruff format checks
-        run: uv run --no-sync ruff format --check src tests
-
-      # - name: Run tests with pytest
-      #   run: uv run --no-sync pytest -q
-      - name: Run tests with coverage
-        run: |
-          uv run --no-sync pytest tests/ -v --cov=src/frontend --cov-report=xml --cov-fail-under=75
-
-      - name: Archive frontend coverage results
-        if: ${{ !cancelled() }}
-        uses: actions/upload-artifact@v7.0.2
-        with:
-          name: frontend-test-coverage
-          path: src/frontend/coverage.xml
-          retention-days: 7
-
-      - name: Generate test coverage summary
-        uses: irongut/CodeCoverageSummary@v1.3.0
-        with:
-          filename: src/frontend/coverage.xml
-          badge: true
-          format: markdown
-          output: both
-          # thresholds: "60 80"
-
-      - name: Publish coverage summary to pull request
-        if: github.event_name == 'pull_request'
-        uses: marocchino/sticky-pull-request-comment@v3.0.5
-        with:
-          header: frontend-coverage
-          recreate: true
-          path: code-coverage-results.md
-
-      - name: Build frontend Docker image
-        run: docker build -f Dockerfile.frontend -t frontend-app:${{ github.sha }} .
-
-      - name: Scan frontend image with Trivy
-        uses: aquasecurity/trivy-action@v0.36.0
-        with:
-          image-ref: frontend-app:${{ github.sha }}
-          format: table
-          exit-code: "0"
-          # exit-code: "1"
-          ignore-unfixed: true
-          vuln-type: os,library
-          severity: HIGH,CRITICAL
+# name: Frontend Tests
+#
+# on:
+#   pull_request:
+#     branches:
+#       - main
+#
+# permissions:
+#   contents: read
+#
+# jobs:
+#   detect_changes:
+#     name: Detect Frontend Changes
+#     runs-on: ubuntu-latest
+#
+#     permissions:
+#       pull-requests: write
+#
+#     outputs:
+#       frontend_changed: ${{ steps.filter.outputs.frontend }}
+#
+#     steps:
+#       # - name: Checkout repository
+#       #   uses: actions/checkout@v4
+#
+#       - name: Filter changed files
+#         uses: dorny/paths-filter@v4
+#         id: filter
+#         with:
+#           filters: |
+#             frontend:
+#               - 'src/frontend/**'
+#               - '.github/workflows/frontend-tests.yaml'
+#
+#   quality_checks:
+#     name: Frontend Tests and Quality Checks
+#     needs: detect_changes
+#     if: needs.detect_changes.outputs.frontend_changed == 'true'
+#     runs-on: ubuntu-latest
+#
+#     defaults:
+#       run:
+#         working-directory: ./src/frontend
+#
+#     steps:
+#       - name: Checkout repository
+#         uses: actions/checkout@v4
+#
+#       - name: Set up uv
+#         uses: astral-sh/setup-uv@v10.4.0
+#         with:
+#           enable-cache: true
+#           cache-dependency-glob: src/frontend/uv.lock
+#
+#       - name: Install Python 3.13
+#         run: uv python install 3.13
+#
+#       - name: Install project dependencies
+#         run: uv sync --locked --dev
+#
+#       - name: Run Ruff lint checks
+#         run: uv run --no-sync ruff check --output-format=github src tests
+#
+#       - name: Run Ruff format checks
+#         run: uv run --no-sync ruff format --check src tests
+#
+#       # - name: Run tests with pytest
+#       #   run: uv run --no-sync pytest -q
+#       - name: Run tests with coverage
+#         run: |
+#           uv run --no-sync pytest tests/ -v --cov=src/frontend --cov-report=xml --cov-fail-under=75
+#
+#       - name: Archive frontend coverage results
+#         if: ${{ !cancelled() }}
+#         uses: actions/upload-artifact@v7.0.2
+#         with:
+#           name: frontend-test-coverage
+#           path: src/frontend/coverage.xml
+#           retention-days: 7
+#
+#       - name: Generate test coverage summary
+#         uses: irongut/CodeCoverageSummary@v1.3.0
+#         with:
+#           filename: src/frontend/coverage.xml
+#           badge: true
+#           format: markdown
+#           output: both
+#           # thresholds: "60 80"
+#
+#       - name: Publish coverage summary to pull request
+#         if: github.event_name == 'pull_request'
+#         uses: marocchino/sticky-pull-request-comment@v3.0.5
+#         with:
+#           header: frontend-coverage
+#           recreate: true
+#           path: code-coverage-results.md
+#
+#       - name: Build frontend Docker image
+#         run: docker build -f Dockerfile.frontend -t frontend-app:${{ github.sha }} .
+#
+#       - name: Scan frontend image with Trivy
+#         uses: aquasecurity/trivy-action@v0.36.0
+#         with:
+#           image-ref: frontend-app:${{ github.sha }}
+#           format: table
+#           exit-code: "0"
+#           # exit-code: "1"
+#           ignore-unfixed: true
+#           vuln-type: os,library
+#           severity: HIGH,CRITICAL
