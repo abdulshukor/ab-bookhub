@@ -34,7 +34,8 @@ jobs:
     needs: detect_changes
     if: needs.detect_changes.outputs.backend_changed == 'true'
     runs-on: ubuntu-latest
-
+    permissions:
+      pull-requests: write
     defaults:
       run:
         working-directory: ./src/backend
@@ -61,5 +62,34 @@ jobs:
       - name: Run Ruff format checks
         run: uv run --no-sync ruff format --check src tests
 
-      - name: Run tests with pytest
-        run: uv run --no-sync pytest -q
+      # - name: Run tests with pytest
+      #   run: uv run --no-sync pytest -q
+
+      - name: Run tests with coverage
+        run: |
+          uv run --no-sync pytest tests/ -v --cov=src/backend --cov-report=xml --cov-fail-under=80
+
+      - name: Archive backend coverage results
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: backend-test-coverage
+          path: src/backend/coverage.xml
+          retention-days: 7
+
+      - name: Generate test coverage summary
+        uses: irongut/CodeCoverageSummary@v1.3.0
+        with:
+          filename: src/backend/coverage.xml
+          badge: true
+          format: markdown
+          output: both
+          # thresholds: "60 80"
+
+      - name: Publish coverage summary to pull request
+        if: github.event_name == 'pull_request'
+        uses: marocchino/sticky-pull-request-comment@v3.0.5
+        with:
+          header: backend-coverage
+          recreate: true
+          path: code-coverage-results.md
