@@ -37,7 +37,8 @@ jobs:
     needs: detect_changes
     if: needs.detect_changes.outputs.frontend_changed == 'true'
     runs-on: ubuntu-latest
-    pull-requests: write
+    permissions:
+      pull-requests: write
 
     defaults:
       run:
