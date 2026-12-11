@@ -86,8 +86,8 @@ jobs:
           filename: src/frontend/coverage.xml
           badge: true
           format: markdown
-          output: both
-          thresholds: "60 80"
+          # output: both
+          # thresholds: "60 80"
 
       - name: Publish coverage summary to pull request
         if: github.event_name == 'pull_request'
