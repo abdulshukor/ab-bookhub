@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.4.0](https://github.com/abdulshukor/ab-bookhub/compare/backend-v0.3.0...backend-v0.4.0) (2026-12-13)
+
+
+### Features
+
+* **backend-and-frontend:** backend and frontend release please ([#36](https://github.com/abdulshukor/ab-bookhub/issues/36)) ([a1d9014](https://github.com/abdulshukor/ab-bookhub/commit/a1d901432e6ecd9ad628eff9f2388ca052ea9d75))
+* **release-please-backend-and-frontend:** release please backend and frontend ([#34](https://github.com/abdulshukor/ab-bookhub/issues/34)) ([3bf26c2](https://github.com/abdulshukor/ab-bookhub/commit/3bf26c248e61c46d66d22514cd827d6212c505ef))
+
 ## [0.3.0](https://github.com/abdulshukor/ab-bookhub/compare/backend-v0.2.0...backend-v0.3.0) (2026-12-05)
 
 
