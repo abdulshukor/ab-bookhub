@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.5.0](https://github.com/abdulshukor/ab-bookhub/compare/backend-v0.4.0...backend-v0.5.0) (2026-12-14)
+
+
+### Features
+
+* **backend:** backend docker image build ([#38](https://github.com/abdulshukor/ab-bookhub/issues/38)) ([f3b8dd1](https://github.com/abdulshukor/ab-bookhub/commit/f3b8dd12d2ec611f87baa32aad4188a83a912b1e))
+
 ## [0.4.0](https://github.com/abdulshukor/ab-bookhub/compare/backend-v0.3.0...backend-v0.4.0) (2026-12-13)
 
 
