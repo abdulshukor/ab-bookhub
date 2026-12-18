@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.4.1](https://github.com/abdulshukor/ab-bookhub/compare/frontend-v0.4.0...frontend-v0.4.1) (2026-12-18)
+
+
+### Bug Fixes
+
+* **frontend-image:** frontend image tag ([#41](https://github.com/abdulshukor/ab-bookhub/issues/41)) ([fb768fe](https://github.com/abdulshukor/ab-bookhub/commit/fb768feecbc5c3f2da924d60de22f2ebcf84edf1))
+
 ## [0.4.0](https://github.com/abdulshukor/ab-bookhub/compare/frontend-v0.3.0...frontend-v0.4.0) (2026-12-13)
 
 
