@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.5.1](https://github.com/abdulshukor/ab-bookhub/compare/backend-v0.5.0...backend-v0.5.1) (2026-12-18)
+
+
+### Bug Fixes
+
+* **backend-image-multi-platform:** backend image multi-platform build ([#43](https://github.com/abdulshukor/ab-bookhub/issues/43)) ([c421068](https://github.com/abdulshukor/ab-bookhub/commit/c42106824658949ba775036cbfd63c91291474b5))
+
 ## [0.5.0](https://github.com/abdulshukor/ab-bookhub/compare/backend-v0.4.0...backend-v0.5.0) (2026-12-14)
 
 
